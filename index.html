@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Beats — machines, explained to the beat</title>
+<meta name="description" content="Real machines slowed down 32x, with a soundtrack made by their own moving parts. Play 10 free machine games, vote for the next machine, or order an animation of your product.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#0E1330">
+<meta property="og:title" content="How It Beats — machines, explained to the beat">
+<meta property="og:description" content="Real machines slowed down 32x. Play 10 free machine games, vote for the next machine, or get your product animated.">
+<meta property="og:image" content="media/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1330; --navy-2:#151B44; --navy-3:#1E2660; --line:#2A3270;
+  --yellow:#FFD23F; --gold:#C7871A; --red:#FF3D5E; --cyan:#45CBFF; --mint:#2FB5A5;
+  --ink:#F4F6FF; --muted:#AEB6DA;
+  --pixel:"Press Start 2P", monospace; --body:"Space Grotesk", system-ui, sans-serif;
+  --wrap:1180px; --gut:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,canvas{display:block;max-width:100%}
+a{color:inherit}
+.skip{position:absolute;left:12px;top:-60px;background:var(--yellow);color:var(--navy);padding:10px 14px;z-index:100;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(var(--wrap),100% - 2*var(--gut));margin-inline:auto}
+
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+
+header{position:sticky;top:0;z-index:50;background:rgba(14,19,48,.85);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--yellow)}
+.brand span{font:12px/1.3 var(--pixel);letter-spacing:.5px}
+.brand b{color:var(--yellow);font-weight:400}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);position:relative;padding:12px 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:6px;height:2px;width:0;background:var(--yellow);transition:width .2s}
+.nav ul a:hover{color:var(--ink)} .nav ul a:hover::after{width:100%}
+.motion-toggle{font:10px var(--pixel);color:var(--muted);background:none;border:2px solid var(--line);padding:0 12px;cursor:pointer;min-height:44px;min-width:44px;margin-left:16px}
+.motion-toggle:hover{color:var(--ink);border-color:var(--muted)}
+.menu-btn{display:none;background:none;border:2px solid var(--line);color:var(--ink);font:10px var(--pixel);padding:12px;cursor:pointer;min-height:44px;margin-left:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 22px;font:12px/1.2 var(--pixel);text-decoration:none;border:3px solid var(--navy);cursor:pointer;transition:transform .08s steps(2),box-shadow .08s steps(2);text-transform:uppercase}
+.btn-main{background:var(--yellow);color:var(--navy);box-shadow:5px 5px 0 var(--red)}
+.btn-alt{background:var(--navy-2);color:var(--ink);border-color:var(--ink);box-shadow:5px 5px 0 var(--cyan)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}
+.btn-alt:hover{box-shadow:7px 7px 0 var(--cyan)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--red)}
+.btn-alt:active{box-shadow:2px 2px 0 var(--cyan)}
+.btn-sm{min-height:44px;padding:10px 14px;font-size:10px}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+
+main section{padding:clamp(72px,10vw,120px) 0;scroll-margin-top:72px}
+.eyebrow{font:11px/1.6 var(--pixel);color:var(--cyan);letter-spacing:1px;margin:0 0 18px}
+h1,h2,h3{margin:0;line-height:1.15}
+h1{font:clamp(26px,4.2vw,50px)/1.25 var(--pixel);letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--yellow);text-shadow:4px 4px 0 var(--red)}
+h2{font:clamp(20px,2.8vw,32px)/1.35 var(--pixel)}
+h2 em{font-style:normal;color:var(--yellow)}
+h3{font:700 22px/1.25 var(--body)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:640px;margin:22px 0 0}
+.head{max-width:780px;margin-bottom:44px}
+
+/* hero */
+.hero{min-height:calc(100svh - 72px);display:flex;align-items:center;padding:48px 0 72px!important}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hud{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.hud li{font:10px/1.4 var(--pixel);border:2px solid var(--line);background:rgba(21,27,68,.75);padding:9px 11px}
+.hud li b{color:var(--yellow);font-weight:400}
+.actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.social{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px 8px 8px;background:var(--ink);color:var(--navy);text-decoration:none;font-weight:700;font-size:15px;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--line);transition:transform .08s steps(2),box-shadow .08s steps(2)}
+.social:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--yellow)}
+.social:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--yellow)}
+.ico{width:32px;height:32px;display:grid;place-items:center;background:#fff;flex:none}
+.ico svg{width:24px;height:24px}
+.phone{position:relative;justify-self:center;width:min(340px,100%);aspect-ratio:9/16;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--red),-10px -10px 0 var(--cyan);background:#000 url(media/sewing-machine-poster.jpg) center/cover}
+.phone video{width:100%;height:100%;object-fit:cover}
+.sound{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:9px var(--pixel);background:var(--yellow);color:var(--navy);border:3px solid var(--navy);box-shadow:3px 3px 0 var(--red);padding:12px 14px;cursor:pointer;min-height:44px;white-space:nowrap}
+.sound:hover{transform:translate(calc(-50% - 1px),-1px)}
+[data-enter]{animation:enter .7s cubic-bezier(.2,.8,.2,1) both}
+[data-enter="2"]{animation-delay:.15s}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* arcade */
+.arcade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.screen{background:var(--navy-2);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--yellow);padding:16px}
+.screen canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;background:#0a0e26;touch-action:none;cursor:pointer}
+.arc-bar{display:flex;gap:14px;align-items:center;margin-top:14px}
+.arc-bar p{margin:0;color:var(--muted);font-size:16px;flex:1}
+.arc-bar .btn{min-width:120px}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:flex;align-items:center;gap:12px;text-align:left;background:var(--navy-2);border:3px solid var(--line);color:var(--ink);padding:14px;cursor:pointer;min-height:56px;transition:transform .1s,border-color .1s}
+.pick:hover{transform:translateY(-2px);border-color:var(--muted)}
+.pick b{font:10px var(--pixel);color:var(--navy);background:var(--yellow);padding:7px 6px}
+.pick span{font:10px/1.4 var(--pixel)}
+.pick[aria-pressed=true]{border-color:var(--yellow);box-shadow:5px 5px 0 var(--red)}
+
+/* vote board */
+.board{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.ideas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.idea{display:grid;grid-template-columns:44px 40px 1fr auto;gap:14px;align-items:center;background:var(--navy-2);border:3px solid var(--line);padding:10px 12px;position:relative;overflow:hidden;transition:transform .1s}
+.idea:hover{transform:translateY(-2px)}
+.idea .rank{font:12px var(--pixel);color:var(--yellow);text-align:center}
+.idea canvas{width:40px;height:40px;image-rendering:pixelated}
+.idea .nm{font-weight:700;font-size:17px;position:relative}
+.idea .nm small{display:block;font:9px var(--pixel);color:var(--muted);margin-top:6px;font-weight:400}
+.idea .fill{position:absolute;left:0;bottom:0;height:4px;background:var(--red)}
+.idea .btn{min-width:110px}
+.idea.mine{border-color:var(--yellow)}
+.suggest{background:var(--navy-2);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--cyan);padding:24px;display:grid;gap:14px}
+.suggest h3{font:14px/1.5 var(--pixel);color:var(--yellow)}
+.suggest p{margin:0;color:var(--muted);font-size:16px}
+.vote-out{margin-top:16px;border:3px dashed var(--yellow);padding:18px;display:none}
+.vote-out.on{display:block}
+.vote-out p{margin:0 0 14px}
+.vote-out code{font:11px var(--pixel);color:var(--yellow);background:var(--navy);padding:4px 8px}
+.vote-out .socials{margin-top:0}
+
+/* animate / packages */
+.for{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px;padding:0;list-style:none}
+.for li{border:2px solid var(--line);padding:8px 12px;font-size:15px;color:var(--muted)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pack{background:var(--navy-2);border:3px solid var(--line);display:flex;flex-direction:column;transition:transform .15s}
+.pack:hover{transform:translateY(-2px)}
+.pack.best{border-color:var(--yellow);box-shadow:8px 8px 0 var(--red)}
+.pack .shot{aspect-ratio:16/9;overflow:hidden;border-bottom:3px solid var(--line)}
+.pack .shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.pack:hover .shot img{transform:scale(1.03)}
+.pack .body{padding:24px;display:flex;flex-direction:column;flex:1}
+.tag{font:9px var(--pixel);color:var(--navy);background:var(--yellow);align-self:flex-start;padding:7px 9px;margin-bottom:14px}
+.pack h3{font:14px/1.4 var(--pixel);color:var(--cyan)}
+.price{font:clamp(22px,2.4vw,30px)/1.2 var(--pixel);margin:16px 0 4px}
+.price-note{color:var(--muted);font-size:14px;margin:0 0 18px}
+.pack ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;color:var(--muted);font-size:16px}
+.pack li{padding-left:22px;position:relative}
+.pack li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:var(--yellow)}
+.pack .btn{margin-top:auto}
+
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s;padding:0;margin:0}
+.proc li{list-style:none;background:var(--navy-2);border:3px solid var(--line)}
+.proc li img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.proc .pic{overflow:hidden;aspect-ratio:4/3;border-bottom:3px solid var(--line)}
+.proc li:hover img{transform:scale(1.03)}
+.proc .txt{padding:20px}
+.proc .txt::before{counter-increment:s;content:"0" counter(s);font:18px var(--pixel);color:var(--yellow);display:block;margin-bottom:12px}
+.proc h3{font-size:19px;margin-bottom:8px}
+.proc p{margin:0;color:var(--muted);font-size:16px}
+
+.band{background:var(--yellow);color:var(--navy)}
+.band .eyebrow{color:var(--navy)}
+.band-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.band h2 em{color:var(--red)}
+.band .lead{color:#2a2f55}
+.band .btn-main{background:var(--navy);color:var(--yellow);border-color:var(--navy)}
+.band img{width:100%;max-width:280px;justify-self:end;border:4px solid var(--navy);box-shadow:8px 8px 0 var(--red)}
+
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq-grid img{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--cyan);width:100%;max-width:380px}
+.faq{display:grid;gap:12px}
+details{background:var(--navy-2);border:3px solid var(--line)}
+summary{cursor:pointer;padding:18px 20px;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:16px var(--pixel);color:var(--yellow)}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 20px 20px;color:var(--muted)}
+
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+form{display:grid;gap:16px}
+.card-form{background:var(--navy-2);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--cyan);padding:28px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font-weight:500;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--navy);border:2px solid var(--line);padding:13px 14px;min-height:48px;border-radius:0;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);outline:none}
+textarea{min-height:120px;resize:vertical}
+.err{color:var(--red);font-size:14px;margin:0}
+.sent{display:none;border:3px dashed var(--yellow);padding:18px}
+.sent.on{display:block}
+.direct{display:grid;gap:12px;margin-top:30px;max-width:360px}
+.contact-img{margin-top:34px;border:3px solid var(--line);max-width:420px}
+
+footer{border-top:2px solid var(--line);padding:40px 0;color:var(--muted);font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.foot a:hover{color:var(--yellow)}
+
+@media (max-width:1000px){
+  .hero-grid,.arcade,.board,.contact-grid,.band-grid,.faq-grid{grid-template-columns:1fr}
+  .phone{width:min(300px,80%)}
+  .packs{grid-template-columns:1fr}
+  .proc{grid-template-columns:1fr 1fr}
+  .band img,.faq-grid img{justify-self:start}
+}
+@media (max-width:760px){
+  .nav ul{display:none;position:fixed;inset:72px 0 0;background:var(--navy);flex-direction:column;gap:0;padding:20px var(--gut)}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;font:14px var(--pixel);padding:20px 0;border-bottom:2px solid var(--line)}
+  .menu-btn{display:block}
+  .motion-toggle{margin-left:auto}
+  .actions .btn{width:100%}
+  .proc{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .social{flex:1 1 140px}
+  .picker{grid-template-columns:1fr 1fr}
+  .idea{grid-template-columns:30px 32px 1fr;}
+  .idea .btn{grid-column:1/-1;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<!-- How It Beats: link-in-bio + services. Funnels: watch (3 platforms) → 10 free machine games → live vote + own ideas → order an animation ($) / sponsor → brief by email. -->
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="How It Beats, home"><img src="media/beat-bot.jpg" alt="" width="40" height="40"><span>HOW IT <b>BEATS</b></span></a>
+    <ul id="menu">
+      <li><a href="#play">10 games</a></li>
+      <li><a href="#vote">Vote</a></li>
+      <li><a href="#animate">Animate your product</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="motion-toggle" id="motion" type="button" aria-pressed="false" aria-label="Pause background motion">❚❚</button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div data-enter>
+        <p class="eyebrow">▶ REAL SPEED &nbsp;→&nbsp; ‖ SLOW-MO 1/32</p>
+        <h1>Machines, explained <em>to the beat.</em></h1>
+        <p class="lead">We open up real machines, slow them down 32 times and let the mechanism play the soundtrack. Then it speeds back up, x2 at a time, until you hear it at full speed.</p>
+        <ul class="hud" aria-label="What every video does">
+          <li><b>1,000</b> stitches a minute → <b>31</b></li>
+          <li>New machine <b>every day</b></li>
+          <li><b>10</b> free games below</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-main" href="https://youtube.com/shorts/X9AUdp7k6y8" target="_blank" rel="noopener">▶ Watch the latest machine</a>
+          <a class="btn btn-alt" href="#animate">Animate my product</a>
+        </div>
+        <div class="socials">
+          <a class="social" href="https://www.youtube.com/@howitbeatslab" target="_blank" rel="noopener"><span class="ico" data-i="youtube"></span>YouTube</a>
+          <a class="social" href="https://www.tiktok.com/@howitbeatslab" target="_blank" rel="noopener"><span class="ico" data-i="tiktok"></span>TikTok</a>
+          <a class="social" href="https://www.instagram.com/howitbeatslab/" target="_blank" rel="noopener"><span class="ico" data-i="instagram"></span>Instagram</a>
+        </div>
+      </div>
+      <div class="phone" data-enter="2">
+        <video id="hero-video" src="media/sewing-machine.mp4" poster="media/sewing-machine-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="How a sewing machine ties a knot, slowed down 32 times"></video>
+        <button class="sound" id="sound" type="button" aria-pressed="false">🔊 Turn on sound</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCADE -->
+  <section id="play">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">MACHINE ARCADE · FREE</p>
+        <h2>10 machine games. <em>One button.</em></h2>
+        <p class="lead">Every machine here keeps a beat. Pick one, then tap the screen, the button or the space bar at the right moment. Your best score stays on this device.</p>
+      </div>
+      <div class="arcade">
+        <div class="screen">
+          <canvas id="arcade" width="160" height="160" tabindex="0" aria-label="Game screen. Press space or tap to play."></canvas>
+          <div class="arc-bar">
+            <p id="arc-how"></p>
+            <button class="btn btn-main" id="arc-tap" type="button">TAP</button>
+          </div>
+        </div>
+        <div class="picker" id="picker" role="group" aria-label="Choose a game"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOTE -->
+  <section id="vote">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">YOU PICK, WE BUILD</p>
+        <h2>Vote for the <em>next machine.</em></h2>
+        <p class="lead">One vote per machine. Can't find yours? Add it to the board. The machine with the most votes is the next video.</p>
+      </div>
+      <div class="board">
+        <div>
+          <ol class="ideas" id="ideas" aria-live="polite"></ol>
+          <div class="vote-out" id="vote-out" aria-live="polite">
+            <p>Vote saved for <strong id="vote-name"></strong>. Push it higher: comment <code id="vote-code"></code> under our latest video.</p>
+            <div class="socials">
+              <a class="social" href="https://youtube.com/shorts/X9AUdp7k6y8" target="_blank" rel="noopener"><span class="ico" data-i="youtube"></span>YouTube</a>
+              <a class="social" href="https://www.tiktok.com/@howitbeatslab" target="_blank" rel="noopener"><span class="ico" data-i="tiktok"></span>TikTok</a>
+              <a class="social" href="https://www.instagram.com/howitbeatslab/" target="_blank" rel="noopener"><span class="ico" data-i="instagram"></span>Instagram</a>
+            </div>
+          </div>
+        </div>
+        <form class="suggest" id="idea-form" novalidate>
+          <h3>ADD YOUR MACHINE</h3>
+          <p>Anything with moving parts: a coffee grinder, a vending machine, a camera shutter.</p>
+          <label>Machine name<input name="idea" maxlength="40" placeholder="e.g. Coffee grinder" autocomplete="off"></label>
+          <p class="err" id="idea-err" role="alert"></p>
+          <button class="btn btn-main" type="submit">Add it to the board</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMATE YOUR PRODUCT -->
+  <section id="animate">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">FOR BRANDS &amp; MAKERS</p>
+        <h2>Your product, <em>explained to the beat.</em></h2>
+        <p class="lead">We show what happens inside your product in a video people watch to the end, with a soundtrack made from its own moving parts. Built for your ads, your launch page and your channels.</p>
+      </div>
+      <ul class="for" aria-label="Who it is for">
+        <li>Hardware &amp; gadgets</li><li>Factories &amp; machinery</li><li>Crowdfunding launches</li><li>Engineering firms</li><li>Car &amp; bike parts</li><li>Education</li>
+      </ul>
+      <div class="packs">
+        <article class="pack">
+          <div class="shot"><img src="media/pack-starter.jpg" alt="Close-up of a golden rotary hook catching a red thread loop" width="640" height="360" loading="lazy"></div>
+          <div class="body">
+            <h3>STARTER</h3>
+            <p class="price">$790</p>
+            <p class="price-note">One mechanism, one video</p>
+            <ul><li>15 seconds, vertical 9:16</li><li>One mechanism, slowed down and labelled</li><li>Original beat from the mechanism</li><li>One round of edits</li></ul>
+            <a class="btn btn-alt btn-sm" href="#contact" data-pack="Starter">Request Starter</a>
+          </div>
+        </article>
+        <article class="pack best">
+          <div class="shot"><img src="media/pack-standard.jpg" alt="The same animation in vertical, horizontal and square formats" width="640" height="360" loading="lazy"></div>
+          <div class="body">
+            <span class="tag">RECOMMENDED</span>
+            <h3>STANDARD</h3>
+            <p class="price">$1,190</p>
+            <p class="price-note">The full story of your product</p>
+            <ul><li>30 seconds, step by step</li><li>Slow-mo to real speed, labels and parts</li><li>3 formats: 9:16, 16:9 and 1:1</li><li>Original beat from the mechanism</li><li>One round of edits</li></ul>
+            <a class="btn btn-main btn-sm" href="#contact" data-pack="Standard">Request Standard</a>
+          </div>
+        </article>
+        <article class="pack">
+          <div class="shot"><img src="media/pack-premium.jpg" alt="A full 3D sewing machine on a wooden table" width="640" height="360" loading="lazy"></div>
+          <div class="body">
+            <h3>PREMIUM</h3>
+            <p class="price">$2,390</p>
+            <p class="price-note">A launch film and the source</p>
+            <ul><li>60 seconds, several mechanisms</li><li>Long horizontal cut for YouTube and your site</li><li>All 3 formats plus stills</li><li>Two rounds of edits</li><li>Project source files</li></ul>
+            <a class="btn btn-alt btn-sm" href="#contact" data-pack="Premium">Request Premium</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">HOW AN ORDER WORKS</p>
+        <h2>From your product to a <em>finished video.</em></h2>
+      </div>
+      <ol class="proc">
+        <li><div class="pic"><img src="media/step-product.jpg" alt="A product ready to be animated: a teal sewing machine" width="640" height="480" loading="lazy"></div><div class="txt"><h3>Send the product</h3><p>Photos, a manual, CAD files or a sample. Whatever shows how it works inside.</p></div></li>
+        <li><div class="pic"><img src="media/step-storyboard.jpg" alt="Storyboard: four steps of the mechanism, frame by frame" width="640" height="200" loading="lazy"></div><div class="txt"><h3>Approve the storyboard</h3><p>We break the mechanism into steps and show you every shot before we build.</p></div></li>
+        <li><div class="pic"><img src="media/step-build.jpg" alt="3D render of the hook and bobbin inside the machine" width="640" height="480" loading="lazy"></div><div class="txt"><h3>We build and score it</h3><p>3D model, slow-motion, labels, and a beat made from your parts moving.</p></div></li>
+        <li><div class="pic"><img src="media/step-formats.jpg" alt="Finished video in vertical, horizontal and square formats" width="640" height="360" loading="lazy"></div><div class="txt"><h3>Get every format</h3><p>Ready for TikTok, Reels, Shorts, ads and your product page.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SPONSOR -->
+  <section id="sponsor" class="band">
+    <div class="wrap band-grid">
+      <div>
+        <p class="eyebrow">SPONSORSHIPS</p>
+        <h2>Put your brand <em>inside a machine.</em></h2>
+        <p class="lead">A sponsored episode about your product, a mention in our daily videos, or a custom series for your own channel.</p>
+        <div class="actions"><a class="btn btn-main" href="#contact" data-pack="Sponsorship">Talk about a sponsorship</a></div>
+      </div>
+      <img src="media/beat-bot.jpg" alt="Beat Bot, the How It Beats mascot: a robot with a golden gear head and red headphones" width="320" height="320" loading="lazy">
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions <em>before you order.</em></h2>
+        <img src="media/step-build.jpg" alt="Golden hook and bobbin inside the 3D sewing machine" width="640" height="480" loading="lazy" style="margin-top:34px">
+      </div>
+      <div class="faq">
+        <details><summary>Do you need CAD files of my product?</summary><p>No. CAD helps, but photos, a manual or a short video of the product working are enough to build the mechanism.</p></details>
+        <details><summary>Can the video show a product that isn't made yet?</summary><p>Yes. Prototypes and crowdfunding launches are a good fit: the animation shows how it will work before the first unit ships.</p></details>
+        <details><summary>What do I get at the end?</summary><p>Finished video files in the formats of your package, ready to post and to run as ads. Premium also includes the project source files.</p></details>
+        <details><summary>Which languages do you work in?</summary><p>English, Russian and Kazakh, for the brief, the labels and the captions.</p></details>
+        <details><summary>How do I pay?</summary><p>We agree the package and the date, then send an invoice. Half is paid to start, half on delivery.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">GET A QUOTE</p>
+        <h2>Tell us what <em>your product does.</em></h2>
+        <p class="lead">Two minutes of your time. We reply with a storyboard idea and a price.</p>
+        <div class="direct">
+          <a class="social" href="https://ig.me/m/howitbeatslab" target="_blank" rel="noopener"><span class="ico" data-i="instagram"></span>Message us on Instagram</a>
+        </div>
+        <img class="contact-img" src="media/step-storyboard.jpg" alt="Storyboard frames of a finished machine video" width="640" height="200" loading="lazy">
+      </div>
+      <form id="brief" class="card-form" novalidate>
+        <div class="row2">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Company or brand<input name="company" autocomplete="organization"></label>
+        </div>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Package
+          <select name="pack" id="pack"><option>Standard</option><option>Starter</option><option>Premium</option><option>Sponsorship</option><option>Not sure yet</option></select>
+        </label>
+        <label>What should we animate?<textarea name="msg" required placeholder="e.g. Our coffee grinder: how the burrs turn beans into powder"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn-main" type="submit">Send my brief</button>
+        <div class="sent" id="sent" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 How It Beats · @howitbeatslab</span>
+    <nav aria-label="Social">
+      <a href="https://www.youtube.com/@howitbeatslab" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@howitbeatslab" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/howitbeatslab/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+'use strict';
+// ── settings ──
+const CONTACT_EMAIL = 'qalad4243@gmail.com';
+const DM_LINK = 'https://ig.me/m/howitbeatslab';
+// Live vote board (Supabase). Empty = votes stay on this device until the board is connected (see SETUP-VOTES.md).
+const SB_URL = '';
+const SB_KEY = '';
+
+// ── brand icons inline (official marks), so they show even offline ──
+const ICONS = {"youtube":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 180\"><g> <path d=\"M250.346231,28.0746923 C247.358133,17.0320558 238.732098,8.40602109 227.689461,5.41792308 C207.823743,0 127.868333,0 127.868333,0 C127.868333,0 47.9129229,0.164179487 28.0472049,5.58210256 C17.0045684,8.57020058 8.37853373,17.1962353 5.39043571,28.2388718 C-0.618533519,63.5374615 -2.94988224,117.322662 5.5546152,151.209308 C8.54271322,162.251944 17.1687479,170.877979 28.2113844,173.866077 C48.0771024,179.284 128.032513,179.284 128.032513,179.284 C128.032513,179.284 207.987923,179.284 227.853641,173.866077 C238.896277,170.877979 247.522312,162.251944 250.51041,151.209308 C256.847738,115.861464 258.801474,62.1091 250.346231,28.0746923 Z\" fill=\"#FF0000\"></path> <polygon fill=\"#FFFFFF\" points=\"102.420513 128.06 168.749025 89.642 102.420513 51.224\"></polygon> </g></svg>","tiktok":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 290\"><g> <path d=\"M189.720224,104.421475 C208.398189,117.766281 231.279538,125.618095 255.992548,125.618095 L255.992548,78.0872726 C251.315611,78.0882654 246.650588,77.6008156 242.074913,76.6318726 L242.074913,114.045382 C217.363889,114.045382 194.485518,106.193568 175.80259,92.8497541 L175.80259,189.846306 C175.80259,238.368905 136.447224,277.701437 87.902784,277.701437 C69.7897057,277.701437 52.9543216,272.228299 38.9691786,262.841664 C54.9309256,279.153859 77.1908018,289.273158 101.81744,289.273158 C150.364858,289.273158 189.72221,249.940626 189.72221,201.416041 L189.72221,104.421475 L189.720224,104.421475 Z M206.889179,56.4687254 C197.343701,46.0456391 191.076347,32.5757434 189.720224,17.6842019 L189.720224,11.5707278 L176.531282,11.5707278 C179.851103,30.497877 191.174632,46.6681056 206.889179,56.4687254 L206.889179,56.4687254 Z M69.6735517,225.606854 C64.3403943,218.617757 61.4583846,210.068027 61.4712906,201.277053 C61.4712906,179.084685 79.472186,161.090739 101.680438,161.090739 C105.819294,161.089747 109.933331,161.723134 113.877603,162.974023 L113.877603,114.380938 C109.268175,113.749536 104.616057,113.481488 99.9659254,113.579773 L99.9659254,151.402303 C96.0186741,150.151413 91.9026521,149.516041 87.7628035,149.520012 C65.5545513,149.520012 47.5546487,167.511972 47.5546487,189.707318 C47.5546487,205.401018 56.552118,218.98806 69.6735517,225.606854 Z\" fill=\"#FF004F\"></path> <path d=\"M175.80259,92.8487613 C194.485518,106.192575 217.363889,114.044389 242.074913,114.044389 L242.074913,76.6308799 C228.281375,73.6942679 216.070311,66.4897401 206.889179,56.4687254 C191.173639,46.6671128 179.851103,30.4968842 176.531282,11.5707278 L141.8876,11.5707278 L141.8876,201.414056 C141.809172,223.545865 123.839052,241.466346 101.678453,241.466346 C88.6195635,241.466346 77.0180599,235.24466 69.6705734,225.606854 C56.5501325,218.98806 47.5526631,205.400025 47.5526631,189.708311 C47.5526631,167.51495 65.5525657,149.521004 87.760818,149.521004 C92.0158278,149.521004 96.1169583,150.183182 99.9639399,151.403295 L99.9639399,113.580765 C52.272289,114.565593 13.9166419,153.513923 13.9166419,201.415048 C13.9166419,225.326893 23.4680767,247.004014 38.9701714,262.842657 C52.9553144,272.228299 69.7906985,277.70243 87.9037768,277.70243 C136.449209,277.70243 175.803582,238.367912 175.803582,189.846306 L175.803582,92.8487613 L175.80259,92.8487613 Z\" fill=\"#000000\"></path> <path d=\"M242.074913,76.6308799 L242.074913,66.5145593 C229.636505,66.5334219 217.442318,63.0517795 206.889179,56.4677326 C216.231139,66.6902795 228.532545,73.7389425 242.074913,76.6308799 Z M176.531282,11.5707278 C176.214589,9.76190185 175.971361,7.9411627 175.80259,6.11347418 L175.80259,0 L127.968973,0 L127.968973,189.845313 C127.89253,211.974144 109.923403,229.894625 87.760818,229.894625 C81.2542071,229.894625 75.1109499,228.350869 69.6705734,225.607847 C77.0180599,235.24466 88.6195635,241.465353 101.678453,241.465353 C123.837066,241.465353 141.810164,223.546857 141.8876,201.415048 L141.8876,11.5707278 L176.531282,11.5707278 Z M99.9659254,113.580765 L99.9659254,102.811203 C95.9690357,102.265179 91.9393845,101.991175 87.9047695,101.99315 C39.3553659,101.99315 0,141.326686 0,189.845313 C0,220.263769 15.4673478,247.071522 38.9711641,262.840672 C23.4690694,247.003021 13.9176347,225.324907 13.9176347,201.414056 C13.9176347,153.513923 52.272289,114.565593 99.9659254,113.580765 Z\" fill=\"#00F2EA\"></path> </g></svg>","instagram":"<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\"><g> <path d=\"M127.999746,23.06353 C162.177385,23.06353 166.225393,23.1936027 179.722476,23.8094161 C192.20235,24.3789926 198.979853,26.4642218 203.490736,28.2166477 C209.464938,30.5386501 213.729395,33.3128586 218.208268,37.7917319 C222.687141,42.2706052 225.46135,46.5350617 227.782844,52.5092638 C229.535778,57.0201472 231.621007,63.7976504 232.190584,76.277016 C232.806397,89.7746075 232.93647,93.8226147 232.93647,128.000254 C232.93647,162.177893 232.806397,166.225901 232.190584,179.722984 C231.621007,192.202858 229.535778,198.980361 227.782844,203.491244 C225.46135,209.465446 222.687141,213.729903 218.208268,218.208776 C213.729395,222.687649 209.464938,225.461858 203.490736,227.783352 C198.979853,229.536286 192.20235,231.621516 179.722476,232.191092 C166.227425,232.806905 162.179418,232.936978 127.999746,232.936978 C93.8200742,232.936978 89.772067,232.806905 76.277016,232.191092 C63.7971424,231.621516 57.0196391,229.536286 52.5092638,227.783352 C46.5345536,225.461858 42.2700971,222.687649 37.7912238,218.208776 C33.3123505,213.729903 30.538142,209.465446 28.2166477,203.491244 C26.4637138,198.980361 24.3784845,192.202858 23.808908,179.723492 C23.1930946,166.225901 23.0630219,162.177893 23.0630219,128.000254 C23.0630219,93.8226147 23.1930946,89.7746075 23.808908,76.2775241 C24.3784845,63.7976504 26.4637138,57.0201472 28.2166477,52.5092638 C30.538142,46.5350617 33.3123505,42.2706052 37.7912238,37.7917319 C42.2700971,33.3128586 46.5345536,30.5386501 52.5092638,28.2166477 C57.0196391,26.4642218 63.7971424,24.3789926 76.2765079,23.8094161 C89.7740994,23.1936027 93.8221066,23.06353 127.999746,23.06353 M127.999746,0 C93.2367791,0 88.8783247,0.147348072 75.2257637,0.770274749 C61.601148,1.39218523 52.2968794,3.55566141 44.1546281,6.72008828 C35.7374966,9.99121548 28.5992446,14.3679613 21.4833489,21.483857 C14.3674532,28.5997527 9.99070739,35.7380046 6.71958019,44.1551362 C3.55515331,52.2973875 1.39167714,61.6016561 0.769766653,75.2262718 C0.146839975,88.8783247 0,93.2372872 0,128.000254 C0,162.763221 0.146839975,167.122183 0.769766653,180.774236 C1.39167714,194.398852 3.55515331,203.703121 6.71958019,211.845372 C9.99070739,220.261995 14.3674532,227.400755 21.4833489,234.516651 C28.5992446,241.632547 35.7374966,246.009293 44.1546281,249.28042 C52.2968794,252.444847 61.601148,254.608323 75.2257637,255.230233 C88.8783247,255.85316 93.2367791,256 127.999746,256 C162.762713,256 167.121675,255.85316 180.773728,255.230233 C194.398344,254.608323 203.702613,252.444847 211.844864,249.28042 C220.261995,246.009293 227.400247,241.632547 234.516143,234.516651 C241.632039,227.400755 246.008785,220.262503 249.279912,211.845372 C252.444339,203.703121 254.607815,194.398852 255.229725,180.774236 C255.852652,167.122183 256,162.763221 256,128.000254 C256,93.2372872 255.852652,88.8783247 255.229725,75.2262718 C254.607815,61.6016561 252.444339,52.2973875 249.279912,44.1551362 C246.008785,35.7380046 241.632039,28.5997527 234.516143,21.483857 C227.400247,14.3679613 220.261995,9.99121548 211.844864,6.72008828 C203.702613,3.55566141 194.398344,1.39218523 180.773728,0.770274749 C167.121675,0.147348072 162.762713,0 127.999746,0 Z M127.999746,62.2703115 C91.698262,62.2703115 62.2698034,91.69877 62.2698034,128.000254 C62.2698034,164.301738 91.698262,193.730197 127.999746,193.730197 C164.30123,193.730197 193.729689,164.301738 193.729689,128.000254 C193.729689,91.69877 164.30123,62.2703115 127.999746,62.2703115 Z M127.999746,170.667175 C104.435741,170.667175 85.3328252,151.564259 85.3328252,128.000254 C85.3328252,104.436249 104.435741,85.3333333 127.999746,85.3333333 C151.563751,85.3333333 170.666667,104.436249 170.666667,128.000254 C170.666667,151.564259 151.563751,170.667175 127.999746,170.667175 Z M211.686338,59.6734287 C211.686338,68.1566129 204.809755,75.0337031 196.326571,75.0337031 C187.843387,75.0337031 180.966297,68.1566129 180.966297,59.6734287 C180.966297,51.1902445 187.843387,44.3136624 196.326571,44.3136624 C204.809755,44.3136624 211.686338,51.1902445 211.686338,59.6734287 Z\" fill=\"#0A0A08\"></path> </g></svg>"};
+document.querySelectorAll('.ico[data-i]').forEach((e) => { e.innerHTML = ICONS[e.dataset.i] || ''; });
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = reduce;
+
+/* ── animated pixel background: stars, slow gears, a beat line at 125 BPM ── */
+(() => {
+  const cv = document.getElementById('bg'), g = cv.getContext('2d');
+  const S = 3; let W = 0, H = 0, stars = [];
+  const resize = () => { W = Math.ceil(innerWidth / S); H = Math.ceil(innerHeight / S); cv.width = W; cv.height = H; stars = Array.from({ length: Math.round(W * H / 260) }, (_, i) => ({ x: (i * 97.3) % W, y: (i * 53.7 + i * i * 0.31) % H, p: i * 1.7 })); };
+  resize(); addEventListener('resize', resize);
+  const gear = (cx, cy, r, teeth, a, col) => { g.fillStyle = col; for (let i = 0; i < 360; i += 3) { const t = (i * Math.PI) / 180, tooth = Math.floor(((t + a) / (Math.PI * 2)) * teeth * 2) % 2, rr = r + (tooth ? 3 : 0); g.fillRect(Math.round(cx + Math.cos(t) * rr), Math.round(cy + Math.sin(t) * rr), 1, 1); } for (let i = 0; i < 360; i += 6) { const t = (i * Math.PI) / 180; g.fillRect(Math.round(cx + Math.cos(t) * r * 0.35), Math.round(cy + Math.sin(t) * r * 0.35), 1, 1); } };
+  let last = 0;
+  const draw = (now) => {
+    const T = now / 1000; g.fillStyle = '#0E1330'; g.fillRect(0, 0, W, H);
+    for (const s of stars) { const tw = 0.35 + 0.65 * Math.max(0, Math.sin(T * 1.3 + s.p)); g.fillStyle = `rgba(174,182,218,${(tw * 0.55).toFixed(2)})`; g.fillRect(s.x | 0, s.y | 0, 1, 1); }
+    gear(W * 0.9, H * 0.2, Math.min(W, H) * 0.16, 12, T * 0.12, 'rgba(255,210,63,.13)');
+    gear(W * 0.78, H * 0.08, Math.min(W, H) * 0.08, 8, -T * 0.24, 'rgba(255,210,63,.10)');
+    gear(W * 0.06, H * 0.86, Math.min(W, H) * 0.14, 10, -T * 0.15, 'rgba(69,203,255,.10)');
+    const y0 = Math.round(H * 0.94), beat = 0.48, speed = 40; g.fillStyle = 'rgba(255,61,94,.30)';
+    for (let x = 0; x < W; x++) { const ph = (((x + T * speed) / speed) % beat) / beat; let dy = 0; if (ph > 0.40 && ph < 0.46) dy = -((ph - 0.40) / 0.06) * 9; else if (ph >= 0.46 && ph < 0.52) dy = -9 + ((ph - 0.46) / 0.06) * 14; else if (ph >= 0.52 && ph < 0.56) dy = 5 - ((ph - 0.52) / 0.04) * 5; g.fillRect(x, y0 + Math.round(dy), 1, 1); }
+  };
+  const loop = (now) => { if (!paused && now - last > 33) { draw(now); last = now; } requestAnimationFrame(loop); };
+  draw(0); requestAnimationFrame(loop);
+  const btn = document.getElementById('motion');
+  const sync = () => { btn.textContent = paused ? '▶' : '❚❚'; btn.setAttribute('aria-label', paused ? 'Play background motion' : 'Pause background motion'); btn.setAttribute('aria-pressed', String(paused)); const v = document.getElementById('hero-video'); paused ? v.pause() : v.play().catch(() => {}); };
+  btn.onclick = () => { paused = !paused; sync(); };
+  if (reduce) sync();
+})();
+
+/* ── menu ── */
+(() => {
+  const b = document.getElementById('menu-btn'), m = document.getElementById('menu');
+  b.onclick = () => { const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'CLOSE' : 'MENU'; };
+  m.addEventListener('click', (e) => { if (e.target.closest('a')) { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.textContent = 'MENU'; } });
+})();
+
+/* ── hero sound ── */
+(() => {
+  const v = document.getElementById('hero-video'), b = document.getElementById('sound');
+  b.onclick = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } b.textContent = v.muted ? '🔊 Turn on sound' : '🔇 Mute'; b.setAttribute('aria-pressed', String(!v.muted)); };
+})();
+
+/* ── shared audio for the arcade ── */
+let AC = null, NB = null;
+function audio() {
+  if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); NB = AC.createBuffer(1, AC.sampleRate, AC.sampleRate); const d = NB.getChannelData(0); let x = 7; for (let i = 0; i < d.length; i++) { x = (x * 1103515245 + 12345) & 0x7fffffff; d[i] = x / 0x3fffffff - 1; } }
+  return AC;
+}
+function env(node, t, v, d) { const gn = AC.createGain(); gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(v, t + 0.004); gn.gain.exponentialRampToValueAtTime(0.0001, t + d); node.connect(gn).connect(AC.destination); }
+function kick(t) { const o = AC.createOscillator(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12); env(o, t, 0.7, 0.22); o.start(t); o.stop(t + 0.25); }
+function noise(t, d, f, v, type = 'highpass') { const s = AC.createBufferSource(); s.buffer = NB; const fl = AC.createBiquadFilter(); fl.type = type; fl.frequency.value = f; s.connect(fl); env(fl, t, v, d); s.start(t, Math.random() * 0.5); s.stop(t + d + 0.02); }
+
+/* ── vote board ── */
+(() => {
+  const PAL = { K: '#0E1330', Y: '#FFD23F', O: '#C7871A', S: '#CDD6E6', D: '#7C879E', R: '#FF3D5E', C: '#45CBFF', W: '#FFFFFF' };
+  const SPRITES = {
+    engine: ['.....RR.....', '....RYYR....', '....RYYR....', '..DDDDDDDD..', '..DSSSSSSD..', '..DDDDDDDD..', '..DSSSSSSD..', '..DDDDDDDD..', '.....SS.....', '.....SS.....', '....OOOO....', '...OOKKOO...'],
+    lock: ['...DSSSSD...', '..DS....SD..', '..S......S..', '..S......S..', '.OOOOOOOOOO.', '.OYYYYYYYYO.', '.OYYYKKYYYO.', '.OYYYKKYYYO.', '.OYYYYKYYYO.', '.OYYYYKYYYO.', '.OYYYYYYYYO.', '.OOOOOOOOOO.'],
+    watch: ['....DDDD....', '....DSSD....', '..OOOOOOOO..', '.OWWWWRWWWO.', 'OWWWWWRWWWWO', 'OWWWWWRWWWWO', 'OWWWWWKKKKWO', 'OWWWWWWWWWWO', '.OWWWWWWWWO.', '..OOOOOOOO..', '....DSSD....', '....DDDD....'],
+    zipper: ['...DSSSSD...', '...DSSSSD...', '....DSSD....', '.....DD.....', '...YY..YY...', '....YYYY....', '...YY..YY...', '....YYYY....', '...YY..YY...', '....YYYY....', '...YY..YY...', '....YYYY....'],
+    jet: ['...DDDDDD...', '..DSSCSSSD..', '.DSSSCSSSSD.', 'DSCSSCSSCSSD', 'DSSCSCSCSSSD', 'DCCCCKKCCCCD', 'DSSSCKKCSSSD', 'DSSCSCSCSSSD', 'DSCSSCSSCSSD', '.DSSSCSSSSD.', '..DSSCSSSD..', '...DDDDDD...'],
+    heart: ['............', '..RR....RR..', '.RRRR..RRRR.', 'RRRRRRRRRRRR', 'RRRRWRRRRRRR', 'RRRRRRRRRRRR', '.RRRRRRRRRR.', '..RRRRRRRR..', '...RRRRRR...', '....RRRR....', '.....RR.....', '............'],
+    gear: ['....YYYY....', '.YY.YYYY.YY.', '.YYYYYYYYYY.', '..YYYOOYYY..', 'YYYYO..OYYYY', 'YYYO....OYYY', 'YYYO....OYYY', 'YYYYO..OYYYY', '..YYYOOYYY..', '.YYYYYYYYYY.', '.YY.YYYY.YY.', '....YYYY....'],
+  };
+  const pickSprite = (name) => { const n = name.toLowerCase(); if (/engine|motor|piston/.test(n) && !/jet/.test(n)) return 'engine'; if (/lock|key|safe/.test(n)) return 'lock'; if (/watch|clock/.test(n)) return 'watch'; if (/zip/.test(n)) return 'zipper'; if (/jet|turbine|fan/.test(n)) return 'jet'; if (/heart/.test(n)) return 'heart'; return 'gear'; };
+  const sprite = (key) => { const c = document.createElement('canvas'); c.width = 12; c.height = 12; c.setAttribute('aria-hidden', 'true'); const x = c.getContext('2d'); SPRITES[key].forEach((r, y) => [...r].forEach((ch, i) => { if (PAL[ch]) { x.fillStyle = PAL[ch]; x.fillRect(i, y, 1, 1); } })); return c; };
+  const SEED = ['Car engine', 'Padlock', 'Mechanical watch', 'Zipper', 'Jet engine', 'Human heart'];
+  const LIVE = !!(SB_URL && SB_KEY);
+  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  let voted = store.get('hib-voted', []);
+  async function sb(path, opts = {}) {
+    const r = await fetch(SB_URL + '/rest/v1/' + path, { ...opts, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=representation' } });
+    if (!r.ok) throw new Error(await r.text());
+    return r.status === 204 ? null : r.json().catch(() => null);
+  }
+  async function loadIdeas() {
+    if (LIVE) { try { return await sb('ideas?select=id,name,votes&order=votes.desc,id.asc&limit=30'); } catch (e) { /* fall through to local */ } }
+    const local = store.get('hib-ideas', null) || SEED.map((n, i) => ({ id: 'l' + i, name: n, votes: 0 }));
+    return local.sort((a, b) => b.votes - a.votes);
+  }
+  const list = document.getElementById('ideas');
+  async function render() {
+    const ideas = await loadIdeas(); const max = Math.max(1, ...ideas.map((i) => i.votes));
+    list.innerHTML = '';
+    ideas.forEach((it, i) => {
+      const li = document.createElement('li'); li.className = 'idea' + (voted.includes(String(it.id)) ? ' mine' : '');
+      const rank = document.createElement('span'); rank.className = 'rank'; rank.textContent = '#' + (i + 1);
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = it.name;
+      const sm = document.createElement('small'); sm.textContent = LIVE ? it.votes + (it.votes === 1 ? ' VOTE' : ' VOTES') : (voted.includes(String(it.id)) ? 'YOUR PICK' : ''); nm.append(sm);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-main btn-sm';
+      const done = voted.includes(String(it.id)); b.textContent = done ? '✓ VOTED' : '▲ VOTE'; b.disabled = done;
+      b.onclick = () => vote(it);
+      const fill = document.createElement('span'); fill.className = 'fill'; fill.style.width = (LIVE ? (it.votes / max) * 100 : 0) + '%';
+      li.append(rank, sprite(pickSprite(it.name)), nm, b, fill); list.append(li);
+    });
+  }
+  async function vote(it) {
+    if (voted.includes(String(it.id))) return;
+    if (LIVE) { try { await sb('rpc/vote', { method: 'POST', body: JSON.stringify({ idea_id: it.id }) }); } catch (e) { return; } }
+    else { const local = store.get('hib-ideas', null) || SEED.map((n, i) => ({ id: 'l' + i, name: n, votes: 0 })); const f = local.find((x) => x.id === it.id); if (f) f.votes++; store.set('hib-ideas', local); }
+    voted.push(String(it.id)); store.set('hib-voted', voted);
+    document.getElementById('vote-name').textContent = it.name;
+    document.getElementById('vote-code').textContent = '🔧 ' + it.name.toUpperCase();
+    document.getElementById('vote-out').classList.add('on');
+    render();
+  }
+  document.getElementById('idea-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const inp = e.target.idea, err = document.getElementById('idea-err'), name = inp.value.trim().replace(/\s+/g, ' ');
+    err.textContent = '';
+    if (name.length < 3) { err.textContent = 'Type the machine name, at least 3 letters.'; inp.focus(); return; }
+    if (/https?:|www\.|[<>]/i.test(name)) { err.textContent = 'Just the machine name, no links.'; inp.focus(); return; }
+    const ideas = await loadIdeas();
+    const same = ideas.find((x) => x.name.toLowerCase() === name.toLowerCase());
+    if (same) { inp.value = ''; return vote(same); }
+    let added;
+    if (LIVE) { try { added = (await sb('ideas', { method: 'POST', body: JSON.stringify({ name }) }))?.[0]; } catch (e2) { err.textContent = 'Could not add it right now. Try again in a minute.'; return; } }
+    else { const local = store.get('hib-ideas', null) || SEED.map((n, i) => ({ id: 'l' + i, name: n, votes: 0 })); added = { id: 'l' + Date.now(), name, votes: 0 }; local.push(added); store.set('hib-ideas', local); }
+    inp.value = '';
+    if (added) await vote(added); else render();
+  });
+  render();
+})();
+
+/* ── brief form: opens an email to us with the brief ── */
+document.querySelectorAll('[data-pack]').forEach((a) => a.addEventListener('click', () => { document.getElementById('pack').value = a.dataset.pack; }));
+document.getElementById('brief').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById('err'), sent = document.getElementById('sent');
+  err.textContent = '';
+  if (!f.name.value.trim()) { err.textContent = 'Please add your name.'; f.name.focus(); return; }
+  if (!/^\S+@\S+\.\S+$/.test(f.email.value)) { err.textContent = 'Please add an email we can reply to.'; f.email.focus(); return; }
+  if (f.msg.value.trim().length < 10) { err.textContent = 'Tell us a little about the product.'; f.msg.focus(); return; }
+  const text = `Brief for How It Beats\nName: ${f.name.value}\nCompany: ${f.company.value}\nEmail: ${f.email.value}\nPackage: ${f.pack.value}\n\n${f.msg.value}`;
+  if (CONTACT_EMAIL) {
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Animation brief: ' + (f.company.value || f.name.value))}&body=${encodeURIComponent(text)}`;
+    sent.innerHTML = 'Your email app opened with the brief. Press send there and we will reply.<br>No email app? Write to <b>' + CONTACT_EMAIL + '</b> or <a href="' + DM_LINK + '" target="_blank" rel="noopener">message us on Instagram</a>.';
+  }
+  sent.classList.add('on');
+});
+</script>
+<script src="games.js"></script>
+</body>
+</html>
